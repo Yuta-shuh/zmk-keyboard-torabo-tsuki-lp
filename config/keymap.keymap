@@ -5,6 +5,16 @@
 #include <dt-bindings/zmk/pointing.h>
 
 #define JUS           LS(0x87)              // _
+#define LB  0  // L0: Base (Default)
+#define LM  1  // L1: Mouse
+#define LW  2  // L2: Win
+#define LO  3  // L3: Orange
+#define LY  4  // L4: Yello
+#define LBL 5  // L5: Blue
+#define LG  6  // L6: Green
+#define LE  7  // L7: Base (en)
+#define AML 8  // L8: AML (Auto Mouse Layer)
+#define LZ  9  // L9: Yello Win (Conditional Layer)
 
 &lt { quick-tap-ms = <175>; };
 
@@ -35,7 +45,7 @@
         };
 
         to-mouse {
-            bindings = <&tog 1>;
+            bindings = <&tog LM>;
             key-positions = <34 37>;
         };
 
@@ -130,7 +140,7 @@
             compatible = "zmk,behavior-tap-dance";
             label = "TAP_DANCE_MOUSE";
             #binding-cells = <0>;
-            bindings = <&kp MINUS>, <&to 1>;
+            bindings = <&kp MINUS>, <&to LM>;
         };
 
         up_uscore: up_uscore {
@@ -200,14 +210,14 @@
         en: en {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
-            bindings = <&kp LANG2 &tog 7>;
+            bindings = <&kp LANG2 &tog LE>;
             label = "EN";
         };
 
         ja: ja {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
-            bindings = <&kp LANG1 &tog 7>;
+            bindings = <&kp LANG1 &tog LE>;
             label = "JA";
         };
 
@@ -216,7 +226,7 @@
         to_mac: to_mac {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
-            bindings = <&out OUT_BLE &bt BT_SEL 0 &to 0>;
+            bindings = <&out OUT_BLE &bt BT_SEL 0 &to LB>;
         };
 
         // Windowsへ（USB接続に切り替え + Winレイヤーへ）
@@ -224,7 +234,7 @@
         to_win: to_win {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
-            bindings = <&out OUT_USB &to 2>;
+            bindings = <&out OUT_USB &to LW>;
         };
     };
 
@@ -246,17 +256,17 @@
             bindings = <
 &kp ESC    &kp N1       &kp N2        &kp N3        &kp N4   &kp N5                                     &kp N6       &kp N7   &kp N8     &kp N9       &kp N0          &none
 &kp TAB    &kp Q        &kp W         &kp E         &kp R    &kp T                                      &kp Y        &kp U    &kp I      &kp O        &kp P           &kp MINUS
-&kp LCTRL  &mt LCTRL A  &mt LSHFT S   &td_d         &lt 4 F  &mt LALT G   &mkp LCLK    &mkp RCLK        &mt RALT H   &lt 3 J  &td_k      &mt RSHFT L  &mt RCTRL SEMI  &mt RCTRL SINGLE_QUOTE
+&kp LCTRL  &mt LCTRL A  &mt LSHFT S   &td_d         &lt LY F  &mt LALT G   &mkp LCLK    &mkp RCLK        &mt RALT H   &lt LO J  &td_k      &mt RSHFT L  &mt RCTRL SEMI  &mt RCTRL SINGLE_QUOTE
 &kp LSHFT  &mt LSHFT Z  &kp X         &kp C         &kp V    &mt B N0     &kp ESCAPE   &kp B            &kp N        &kp M    &kp COMMA  &kp DOT      &mt RSHFT FSLH  &up_morph_shift RSHFT 0
-&mkp LCLK  &mkp RCLK    &kp LEFT_ALT  &kp LEFT_GUI  &en      &lt 6 SPACE  &lt 3 LANG1  &lt 4 BACKSPACE  &lt 5 ENTER  &none    &none      &kp LEFT     &kp DOWN        &kp RIGHT
+&mkp LCLK  &mkp RCLK    &kp LEFT_ALT  &kp LEFT_GUI  &en      &lt LG SPACE  &lt LO LANG1  &lt LY BACKSPACE  &lt LB ENTER  &none    &none      &kp LEFT     &kp DOWN        &kp RIGHT
             >;
         };
 
         layer_1 {
             bindings = <
 &trans  &trans  &trans  &trans  &trans  &trans                  &trans    &trans           &trans     &trans           &trans         &trans
-&trans  &trans  &trans  &trans  &trans  &trans                  &mkp MB4  &msc SCRL_LEFT   &kp PG_UP  &msc SCRL_RIGHT  &kp LS(LG(T))  &tog 1
-&trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &mo 4     &mkp LCLK        &mkp RCLK  &mkp MCLK        &kp LG(W)      &tog 1
+&trans  &trans  &trans  &trans  &trans  &trans                  &mkp MB4  &msc SCRL_LEFT   &kp PG_UP  &msc SCRL_RIGHT  &kp LS(LG(T))  &tog LM
+&trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &mo 4     &mkp LCLK        &mkp RCLK  &mkp MCLK        &kp LG(W)      &tog LM
 &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &mkp MB5  &kp LS(LC(TAB))  &kp PG_DN  &kp LC(TAB)      &trans         &trans
 &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans    &trans           &trans     &trans           &trans         &trans
             >;
@@ -275,7 +285,7 @@
         Orange {
             bindings = <
 &trans          &trans        &trans        &trans        &trans      &trans                          &trans            &trans           &trans         &trans       &trans        &trans
-&studio_unlock  &to 0         &to 2         &kp LC(E)     &tog 7      &tog 4                          &kp HOME          &kp PG_UP        &kp PAGE_DOWN  &kp END      &kp ESCAPE    &to_mac
+&studio_unlock  &to LB         &to LW         &kp LC(E)     &tog LE      &tog LO                          &kp HOME          &kp PG_UP        &kp PAGE_DOWN  &kp END      &kp ESCAPE    &to_mac
 &out OUT_TOG    &kp LC(A)     &kp LG(S)     &kp F8        &kp F9      &kp F10     &trans      &trans  &kp LEFT          &kp DOWN         &kp UP_ARROW   &kp RIGHT    &kp TAB       &to_win
 &bt BT_SEL 4    &kp F11       &kp F12       &kp LG(C)     &kp LG(V)   &bt BT_NXT  &bt BT_CLR  &trans  &kp SINGLE_QUOTE  &kp LS(LC(TAB))  &kp GRAVE      &kp LC(TAB)  &kp PIPE      &trans
 &bt BT_SEL 0    &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3  &kp DELETE  &kp TAB     &trans      &trans  &trans            &trans           &trans         &bt BT_NXT   &out OUT_TOG  &bt BT_CLR_ALL
@@ -295,7 +305,7 @@
         Blue {
             bindings = <
 &trans          &trans          &trans  &trans  &trans   &trans                                    &trans    &trans    &trans     &trans           &trans     &trans
-&trans          &kp F1          &kp F2  &kp F3  &kp F4   &kp F5                                    &mkp MB4  &kp HOME  &kp PG_UP  &trans           &trans     &tog 1
+&trans          &kp F1          &kp F2  &kp F3  &kp F4   &kp F5                                    &mkp MB4  &kp HOME  &kp PG_UP  &trans           &trans     &tog LM
 &kp LCTRL       &kp F6          &kp F7  &kp F8  &kp F9   &kp F10       &trans       &trans         &kp LEFT  &kp DOWN  &kp UP     &kp RIGHT        &kp MINUS  &kp RCTRL
 &kp LSHFT       &trans          &trans  &trans  &kp F11  &kp F12       &kp SPACE    &kp ENTER      &mkp MB5  &kp END   &kp PG_DN  &trans           &trans     &kp RSHIFT
 &kp LANGUAGE_1  &kp LANGUAGE_2  &trans  &trans  &trans   &kp LS(HOME)  &kp LS(END)  &kp BACKSPACE  &trans    &trans    &trans     &kp LS(LC(DEL))  &trans     &kp DEL
