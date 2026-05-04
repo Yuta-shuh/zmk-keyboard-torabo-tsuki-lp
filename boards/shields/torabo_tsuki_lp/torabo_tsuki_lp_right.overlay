@@ -21,7 +21,7 @@
     };
 
     scroller {
-        layers = <4>;
+        layers = <5>;
         input-processors = <
             &zip_xy_to_scroll_mapper
             &zip_scroll_transform INPUT_TRANSFORM_Y_INVERT
@@ -29,9 +29,9 @@
         >;
     };
 
-    // 2. レイヤー0と7の時だけ、オートマウスを「追加」する
+    // 2. レイヤー0と8の時だけ、オートマウスを「追加」する
     l0_7_active {
-        layers = <0 7>;
+        layers = <0 8>;
         input-processors = <
             &zip_xy_transform (INPUT_TRANSFORM_X_INVERT | INPUT_TRANSFORM_Y_INVERT)
             &zip_temp_layer 8 700 
