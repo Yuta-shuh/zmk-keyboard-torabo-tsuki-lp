@@ -1,0 +1,4 @@
+# bmp_boost is a ZMK-specific board, but its board definition does not
+# select ZMK_BOARD_COMPAT yet. Declare compat here so the CI check passes.
+config ZMK_BOARD_COMPAT
+    default y if BOARD_BMP_BOOST
