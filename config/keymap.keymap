@@ -177,6 +177,25 @@
             bindings = <&to>, <&to>;
         };
 
+        // 左B: 単押し=コピー / 長押し=貼り付け (貼り付けはマクロで1回だけ、連続貼り付け防止)
+        copy_paste_mac: copy_paste_mac {
+            compatible = "zmk,behavior-hold-tap";
+            label = "COPY_PASTE_MAC";
+            #binding-cells = <0>;
+            flavor = "tap-preferred";
+            tapping-term-ms = <200>;
+            bindings = <&paste_mac>, <&kp LG(C)>;
+        };
+
+        copy_paste_win: copy_paste_win {
+            compatible = "zmk,behavior-hold-tap";
+            label = "COPY_PASTE_WIN";
+            #binding-cells = <0>;
+            flavor = "tap-preferred";
+            tapping-term-ms = <200>;
+            bindings = <&paste_win>, <&kp LC(C)>;
+        };
+
         td_d: td_d {
             compatible = "zmk,behavior-tap-dance";
             label = "TD_D";
@@ -193,6 +212,20 @@
     };
 
     macros {
+        paste_mac: paste_mac {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&kp LG(V)>;
+            label = "PASTE_MAC";
+        };
+
+        paste_win: paste_win {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&kp LC(V)>;
+            label = "PASTE_WIN";
+        };
+
         kp1: kp1 {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
@@ -257,7 +290,7 @@
 &kp ESC    &kp N1       &kp N2        &kp N3        &kp N4    &kp N5                                        &kp N6        &kp N7    &kp N8     &kp N9       &kp N0          &none
 &kp TAB    &kp Q        &kp W         &kp E         &kp R     &kp T                                         &kp Y         &kp U     &kp I      &kp O        &kp P           &kp MINUS
 &kp LCTRL  &mt LCTRL A  &mt LSHFT S   &td_d         &lt L_Y F  &mt LALT G    &mkp LCLK     &mkp RCLK         &mt RALT H    &lt L_O J  &td_k      &mt RSHFT L  &mt RCTRL SEMI  &mt RCTRL SINGLE_QUOTE
-&kp LSHFT  &mt LSHFT Z  &kp X         &kp C         &kp V     &mt B N0      &kp ESCAPE    &kp B             &kp N         &kp M     &kp COMMA  &kp DOT      &mt RSHFT FSLH  &up_morph_shift RSHFT 0
+&kp LSHFT  &mt LSHFT Z  &kp X         &kp C         &kp V     &copy_paste_mac  &kp ESCAPE    &kp B             &kp N         &kp M     &kp COMMA  &kp DOT      &mt RSHFT FSLH  &up_morph_shift RSHFT 0
 &mkp LCLK  &mkp RCLK    &kp LEFT_ALT  &kp LEFT_GUI  &en       &lt L_G SPACE  &lt L_O LANG1  &lt L_Y BACKSPACE  &lt L_BL ENTER  &none     &none      &kp LEFT     &kp DOWN        &kp RIGHT
             >;
         };
@@ -277,7 +310,7 @@
 &trans  &trans  &trans  &trans  &trans  &trans                    &trans  &trans  &trans  &trans  &trans  &trans
 &trans  &trans  &trans  &trans  &trans  &trans                    &trans  &trans  &trans  &trans  &trans  &trans
 &trans  &trans  &trans  &trans  &trans  &trans    &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
-&trans  &trans  &trans  &trans  &trans  &trans    &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &trans  &trans  &trans  &copy_paste_win    &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
 &trans  &trans  &trans  &trans  &trans  &trans    &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
             >;
         };
@@ -317,7 +350,7 @@
 &trans          &trans          &trans  &trans  &trans   &trans                                    &trans    &trans    &trans     &trans           &trans     &trans
 &trans          &kp F1          &kp F2  &kp F3  &kp F4   &kp F5                                    &mkp MB4  &kp HOME  &kp PG_UP  &trans           &trans     &tog L_M
 &kp LCTRL       &kp F6          &kp F7  &kp F8  &kp F9   &kp F10       &trans       &trans         &kp LEFT  &kp DOWN  &kp UP     &kp RIGHT        &kp MINUS  &kp RCTRL
-&kp LSHFT       &trans          &trans  &trans  &kp F11  &kp F12       &kp SPACE    &kp ENTER      &mkp MB5  &kp END   &kp PG_DN  &trans           &trans     &kp RSHIFT
+&kp LSHFT       &trans          &trans  &trans  &kp F11  &kp F12       &kp SPACE    &kp ENTER      &mkp MB5  &kp END   &kp PG_DN  &kp LC(TAB)      &trans           &kp RSHIFT
 &kp LANGUAGE_1  &kp LANGUAGE_2  &trans  &trans  &trans   &kp LS(HOME)  &kp LS(END)  &kp BACKSPACE  &trans    &trans    &trans     &kp LS(LC(DEL))  &trans     &kp DEL
             >;
         };
@@ -327,7 +360,7 @@
 &none      &none       &none       &none          &none       &none                       &none          &none       &none       &none          &none          &none
 &kp GRAVE  &kp N1      &kp N2      &kp N3         &kp N4      &kp N5                      &kp N6         &kp N7      &kp N8      &kp N9         &kp N0         &kp LBKT
 &kp LCTRL  &kp LS(N1)  &kp LS(N2)  &kp LS(N3)     &kp LS(N4)  &kp LS(N5)  &none  &none    &kp LS(N6)     &kp LS(N7)  &kp LS(N8)  &kp LS(N9)     &kp LS(MINUS)  &kp LS(BACKSLASH)
-&kp LSHFT  &kp QMARK   &none       &kp LS(TILDE)  &kp EQUAL   &none       &none  &none    &kp LS(EQUAL)  &kp LBKT    &kp GRAVE   &kp INT3       &kp LS(INT3)   &kp INT3
+&kp LSHFT  &kp QMARK   &none       &kp LS(TILDE)  &kp EQUAL   &none       &none  &kp LA(INT3)    &kp LS(EQUAL)  &kp LBKT    &kp GRAVE   &kp INT3       &kp LS(INT3)   &kp INT3
 &none      &none       &none       &none          &none       &none       &none  &kp DEL  &none          &none       &none       &none          &kp JUS        &kp LS(INT3)
             >;
         };
