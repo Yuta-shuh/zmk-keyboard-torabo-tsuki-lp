@@ -9,15 +9,39 @@ manifest:
   projects:
     - name: zmk
       remote: cormoran
-      revision: 4493783ef88ce2e653bf8217c92ee17140df71e3
-      import: app/west.yml
+      revision: 6a60b90ffc776e5552dc86c19c4dc66b0e131753
+      import:
+        file: app/west.yml
+    - name: zephyr
+      remote: cormoran
+      revision: 63363d92c475ad203b35e9047cef7ecd8706a6fc
+      clone-depth: 1
+      import:
+        name-blocklist:
+          - ci-tools
+          - hal_altera
+          - hal_cypress
+          - hal_infineon
+          - hal_microchip
+          - hal_nxp
+          - hal_openisa
+          - hal_xtensa
+          - hal_st
+          - hal_ti
+          - loramac-node
+          - mcuboot
+          - mcumgr
+          - net-tools
+          - openthread
+          - edtt
+          - trusted-firmware-m
     - name: zmk-component-bmp-boost
       remote: sekigon-gonnoc
       import: west.yml
-      revision: 8b15ecbb43efe9095e21f5b26fef157faa816f6b
+      revision: 2f5567523b6f0bc39575d48ed746ed9d635edf8b
     - name: zmk-feature-status-led
       remote: sekigon-gonnoc
-      revision: df1e324082c23c748c9ac377a9204535a470b734
+      revision: 6ad3fc6d5e673ced58478a1ea6bcf5cfb68cc959
     - name: zmk-driver-paw3222
       remote: sekigon-gonnoc
       revision: 0e1835c57f88d215ce401b6d0901f361629621fc
@@ -26,21 +50,27 @@ manifest:
       revision: 436d3c42172abf812ec104521f29384fc02fc50e
     - name: zmk-feature-cdc-acm-bootloader-trigger
       remote: sekigon-gonnoc
-      revision: 3fc210f840433bb9204a510f3a2c78b4fa11482f
+      revision: 37ca1ef9e42d62040387590542585da033d12571
     - name: zmk-feature-non-lipo-battery-management
       remote: sekigon-gonnoc
-      revision: aa5b958ec6497f6057a1dfce5e731396aaf88374
+      revision: 43fa56fb7d1e065393e926b6caa0ea02cb86eca7
     - name: zmk-module-ble-management
       remote: cormoran
-      revision: 851661cd21f2aded8ec649da86e01a207dc4b973
+      revision: 57738cc4fc6ba80e82a7ac57741a0339cb186cd4
     - name: zmk-module-battery-history
       remote: cormoran
       revision: 307755dd2ad4d320e14de162e8e5ef018f29d929
     - name: zmk-module-settings-rpc
       remote: cormoran
-      revision: ad1c995cf910ca989ecd6352a1d0b41ccb18362c
+      revision: 78f86df9e6c5edaf57bef3ccbd7f360cfdf49291
     - name: zmk-module-runtime-input-processor
       remote: cormoran
-      revision: dbf92f764de8b6ffd60bf5850514302875fe2570
+      revision: 5a4bccc5bd80b4f1270a985ade5d468701eb2058
+    - name: zmk-feature-custom-settings
+      remote: cormoran
+      revision: 050c2b736e8bac74c3db14619a4c3f8f1a55d4f4
+    - name: zmk-feature-fast-keymap
+      remote: cormoran
+      revision: 21d9af3c2ad694f823ad007b361b091c1e366eee
   self:
     path: config
