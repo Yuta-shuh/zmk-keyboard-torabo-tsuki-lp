@@ -184,7 +184,7 @@
             #binding-cells = <0>;
             flavor = "tap-preferred";
             tapping-term-ms = <200>;
-            bindings = <&paste_mac>, <&kp LG(C)>;
+            bindings = <&paste_mac>, <&copy_mac>;
         };
 
         copy_paste_win: copy_paste_win {
@@ -193,7 +193,7 @@
             #binding-cells = <0>;
             flavor = "tap-preferred";
             tapping-term-ms = <200>;
-            bindings = <&paste_win>, <&kp LC(C)>;
+            bindings = <&paste_win>, <&copy_win>;
         };
 
         td_d: td_d {
@@ -212,6 +212,20 @@
     };
 
     macros {
+        copy_mac: copy_mac {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&kp LG(C)>;
+            label = "COPY_MAC";
+        };
+
+        copy_win: copy_win {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&kp LC(C)>;
+            label = "COPY_WIN";
+        };
+
         paste_mac: paste_mac {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
