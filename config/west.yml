@@ -87,5 +87,8 @@ manifest:
     - name: zmk-feature-watchdog
       remote: cormoran
       revision: ac442b55797c05234e0dd12f7a5718959aa35840
+    - name: zmk-feature-os-detection
+      remote: cormoran
+      revision: 3052679f645b8fc1997275c2eaa6b86bdd55ca01
   self:
     path: config
