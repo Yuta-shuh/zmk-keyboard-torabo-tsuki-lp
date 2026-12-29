@@ -72,5 +72,11 @@ manifest:
     - name: zmk-feature-fast-keymap
       remote: cormoran
       revision: 21d9af3c2ad694f823ad007b361b091c1e366eee
+    - name: zmk-feature-runtime-combo
+      remote: cormoran
+      revision: 05eb97b1cc6f8833cb6ef7f56bd6e84f18990b96
+    - name: zmk-feature-runtime-macro
+      remote: cormoran
+      revision: f8a15d176b9caec3c279c637463faa9ba8056f6d
   self:
     path: config
