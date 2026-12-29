@@ -78,5 +78,14 @@ manifest:
     - name: zmk-feature-runtime-macro
       remote: cormoran
       revision: f8a15d176b9caec3c279c637463faa9ba8056f6d
+    - name: zmk-feature-device-info
+      remote: cormoran
+      revision: 8cedd2dd9f04e19ea5a17b94914dd47a09d8db11
+    - name: zmk-feature-input-stream
+      remote: cormoran
+      revision: aeb015908a42a7615ccdccc7feb3a10d23132a71
+    - name: zmk-feature-watchdog
+      remote: cormoran
+      revision: ac442b55797c05234e0dd12f7a5718959aa35840
   self:
     path: config
